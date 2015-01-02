@@ -10,7 +10,7 @@ In windows, follow this up with the following command
 
 ## Starting the Linux Container
 To start the linux container for the MySQL instance, run the following command
-`docker run -d -p 27017:27017 --name b-mysql jlgrock/bootstrapped-mysql` (In linux, you need to run this command using `sudo`).
+`docker run -d -p 3306:3306 --name b-mysql -e MYSQL_ROOT_PASSWORD=mysecretpassword -e MYSQL_DATABASE=test jlgrock/bootstrapped-mysql` (In linux, you need to run this command using `sudo`).
 
 ## Finding the IP address
 In Windows and OSX, you can do this using `boot2docker ip`.  This will be necessary for connecting to this instance.
