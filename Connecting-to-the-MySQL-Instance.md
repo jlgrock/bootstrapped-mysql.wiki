@@ -11,6 +11,8 @@ Run `mysql -uroot -pmysecretpassword -h<ip_address>` (Substituting `<ip_address>
 
 # Without MongoDB Installed Locally
 Running without MongoDB installed is just as easy with Docker containers.  Just run the following command and it will create another container, give you access to it, and remove the container when you are done with it.
+
+Just run the command (this should be run as `sudo` for Linux and in Github shell for Windows):
 ```
 docker run -it --link b-mysql:mysql --rm mysql sh -c 'exec mysql -h"$MYSQL_PORT_3306_TCP_ADDR" -P"$MYSQL_PORT_3306_TCP_PORT" -uroot -p"$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'
 ```
