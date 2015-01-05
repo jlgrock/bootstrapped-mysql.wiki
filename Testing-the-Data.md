@@ -1,6 +1,6 @@
-First, make sure that your mysql is up and running.
+First, make sure that your mysql is [up and running](Managing-the-MySQL-Instance).
 
-Next, connect with the MySQL client or an Access interface.  To use the MySQL client, run the command `mysql <ip_address>` (you can find the IP address from [Managing the MySQL Instance](Managing-the-MySQL-Instance)).  A shortcut on OSX is to run `mysql -uroot -pmysecretpassword -h$(boot2docker ip) test`
+Next, [connect with the MySQL client](Connecting-to-the-MySQL-Instance) or an Access interface.
 
 Finally, you can run some simple queries to verify that the data exists and run some queries.  
 
