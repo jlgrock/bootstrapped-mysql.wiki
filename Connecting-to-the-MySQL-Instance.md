@@ -1,0 +1,16 @@
+ There are a couple of ways to connect to the MongoDB instance, depending on your environment.  If you have MongoDB installed locally, you can connect with your local shell.  However, if you don't have it installed, you can run a MongoDB container.  Once you are done with it, it will disappear.  Please note that if you want to save data locally, you will need to install MongoDB locally.
+
+# With MongoDB Installed Locally
+If you have a MongoDB client installed, you can connect using your locally installed instance.  This is done using the `mysql` binary.  This will open a client shell.
+
+## On OSX and Linux
+On OSX is to run `mysql -uroot -pmysecretpassword -h$(boot2docker ip) test`
+
+## On Windows
+Run `mysql -uroot -pmysecretpassword -h<ip_address>` (Substituting "<ip_address>" with the actual ip address - e.g. `mysql -uroot -pmysecretpassword -h1.2.3.4`). As mentioned in [Managing the MongoDB Instance](Managing-the-MongoDB-Instance)), you can determine the IP address by typing `boot2docker ip` in the Github shell.
+
+# Without MongoDB Installed Locally
+Running without MongoDB installed is just as easy with Docker containers.  Just run the following command and it will create another container, give you access to it, and remove the container when you are done with it.
+```
+docker run -it --link b-mysql:mysql --rm mysql sh -c 'exec mysql -h"$MYSQL_PORT_3306_TCP_ADDR" -P"$MYSQL_PORT_3306_TCP_PORT" -uroot -p"$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'
+```
